@@ -62,9 +62,7 @@ func TestMover_ActualMoves(t *testing.T) {
 	}
 
 	// Change to temp directory for test
-	oldWd, _ := os.Getwd()
-	defer os.Chdir(oldWd)
-	os.Chdir(tempDir)
+	t.Chdir(tempDir)
 
 	result := ExecuteMoves(moves, false, ".")
 
@@ -101,7 +99,9 @@ func TestMover_ConflictHandling(t *testing.T) {
 
 	// Create destination directory and file
 	destDir := filepath.Join(tempDir, "group")
-	os.MkdirAll(destDir, 0755)
+	if err := os.MkdirAll(destDir, 0755); err != nil {
+		t.Fatalf("Failed to create dest dir: %v", err)
+	}
 	destPath := filepath.Join(destDir, "test.txt")
 	if err := os.WriteFile(destPath, []byte("existing content"), 0644); err != nil {
 		t.Fatalf("Failed to create destination file: %v", err)
@@ -115,9 +115,7 @@ func TestMover_ConflictHandling(t *testing.T) {
 	}
 
 	// Change to temp directory for test
-	oldWd, _ := os.Getwd()
-	defer os.Chdir(oldWd)
-	os.Chdir(tempDir)
+	t.Chdir(tempDir)
 
 	result := ExecuteMoves(moves, false, ".")
 
@@ -155,9 +153,7 @@ func TestMover_SameFileDetection(t *testing.T) {
 	}
 
 	// Change to temp directory for test
-	oldWd, _ := os.Getwd()
-	defer os.Chdir(oldWd)
-	os.Chdir(tempDir)
+	t.Chdir(tempDir)
 
 	result := ExecuteMoves(moves, false, ".")
 

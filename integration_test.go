@@ -35,9 +35,7 @@ func TestShelver_Integration(t *testing.T) {
 	}
 
 	// Change to temp directory
-	oldWd, _ := os.Getwd()
-	defer os.Chdir(oldWd)
-	os.Chdir(tempDir)
+	t.Chdir(tempDir)
 
 	t.Run("numeric grouping", func(t *testing.T) {
 		// Test numeric grouping
@@ -109,9 +107,7 @@ func TestShelver_DryRun(t *testing.T) {
 		t.Fatalf("Failed to build shelver: %v", err)
 	}
 
-	oldWd, _ := os.Getwd()
-	defer os.Chdir(oldWd)
-	os.Chdir(tempDir)
+	t.Chdir(tempDir)
 
 	// Run dry run
 	cmd = exec.Command("./shelver", "--dryrun", "test-99.txt")
