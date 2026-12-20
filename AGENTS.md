@@ -12,9 +12,9 @@ A CLI that groups files into directories based on filename patterns.
 
 ## Build Commands
 
-- `make build` – build the binary to `build/shelver`.
-- `make test` – run the full test suite.
-- `make check` – run fmt, vet, and test.
+- `mise run build` – build the binary to `bin/shelver`.
+- `mise run test` – run the full test suite.
+- `mise run lint` – run lint.
 
 ## Development Guidelines
 

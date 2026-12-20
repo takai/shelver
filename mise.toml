@@ -1,0 +1,17 @@
+[tools]
+go = "1.27.5"
+golangci-lint = "v2.16.0"
+hk = "2.18.0"
+pkl = "0.33.2"
+
+[tasks.build]
+description = "Build the binary"
+run = "mkdir -p bin && go build -o bin/shelver ./cmd/shelver"
+
+[tasks.test]
+description = "Run all tests"
+run = "go test ./..."
+
+[tasks.lint]
+description = "Run golangci-lint"
+run = ["go fix ./...", "golangci-lint run ./..."]

@@ -17,7 +17,7 @@
 
 ### Prerequisites
 
-- Go 1.24.4 or later
+- [mise](https://mise.jdx.dev/) (installs the pinned Go toolchain), or Go 1.27.5 or later
 
 ### Build from Source
 
@@ -25,8 +25,9 @@
 git clone <repository-url>
 cd shelver
 
-# Using Makefile (recommended)
-make build
+# Using mise (recommended)
+mise install
+mise run build   # → bin/shelver
 
 # Or using Go directly
 go build -o shelver ./cmd/shelver
@@ -35,13 +36,6 @@ go build -o shelver ./cmd/shelver
 ### Install
 
 ```bash
-# Using Makefile - Install to system (requires sudo)
-make install
-
-# Using Makefile - Install to user directory (no sudo)
-make install-user
-
-# Or using Go directly
 go install ./cmd/shelver
 ```
 
@@ -162,6 +156,16 @@ shelver --dryrun *.pdf
 ```
 
 ## Development
+
+Development tasks are defined in `mise.toml`. Run `mise tasks` to list them.
+
+```bash
+mise run build   # Build the binary to bin/shelver
+mise run test    # Run all tests
+mise run lint    # Run go fix and golangci-lint
+```
+
+Git hooks are managed by [hk](https://hk.jdx.dev/). Run `hk install` to enable the pre-commit hook.
 
 ### Running Tests
 
